@@ -469,7 +469,7 @@ module cv32e40x_ex_stage import cv32e40x_pkg::*;
   // unless the stage is being halted. The late (data_rvalid_i based) downstream wb_ready_i signal
   // fans into the ready signals of all functional units.
 
-  assign ex_ready_o = ctrl_fsm_i.kill_ex || (alu_ready && csr_ready && sys_ready && mul_ready && div_ready && lsu_ready_i && xif_ready && !ctrl_fsm_i.halt_ex);
+  assign ex_ready_o = ctrl_fsm_i.kill_ex || (alu_ready && csr_ready && sys_ready && mul_ready && div_ready && (lsu_ready_i || (id_ex_pipe_i.xif_en && xif_valid)) && xif_ready && !ctrl_fsm_i.halt_ex);
 
   assign ex_valid_o = ((id_ex_pipe_i.alu_en && alu_valid)                   ||
                        (id_ex_pipe_i.csr_en && csr_valid)                   ||
